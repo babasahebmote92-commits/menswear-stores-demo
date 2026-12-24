@@ -57,6 +57,8 @@ const STORE_BLOCKED_CLAIMS: Record<StoreSlug, string[]> = {
     "inr 5000",
     "5,000 package",
     "5000 package",
+    "5,000",
+    "5000",
     "14,999",
     "14999",
   ],

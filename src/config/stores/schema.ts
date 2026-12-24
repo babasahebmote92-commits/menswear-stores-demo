@@ -107,7 +107,9 @@ export interface StoreConfig {
     heroHeadline: string;
     heroSubcopy: string;
     primaryCtaLabel: string;
+    primaryCtaPath?: NavPath;
     secondaryCtaLabel: string;
+    secondaryCtaPath?: NavPath;
     craftEyebrow: string;
     craftHeadline: string;
     craftBody: string;

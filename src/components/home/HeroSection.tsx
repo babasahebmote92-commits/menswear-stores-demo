@@ -67,14 +67,20 @@ export function HeroSection({ store }: HeroSectionProps) {
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <Link
-                  href={buildStoreHref(store.slug, "/collections")}
+                  href={buildStoreHref(
+                    store.slug,
+                    store.copy.primaryCtaPath ?? "/collections"
+                  )}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2.5 border border-accent bg-accent px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-ink transition-colors hover:bg-accent-hover"
                 >
                   <span>{store.copy.primaryCtaLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href={buildStoreHref(store.slug, "/trial")}
+                  href={buildStoreHref(
+                    store.slug,
+                    store.copy.secondaryCtaPath ?? "/trial"
+                  )}
                   className={`inline-flex min-h-[48px] items-center justify-center border px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] backdrop-blur-xs transition-colors hover:border-accent hover:text-accent ${
                     isLight
                       ? "border-maroon/35 bg-surface/85 text-ink"

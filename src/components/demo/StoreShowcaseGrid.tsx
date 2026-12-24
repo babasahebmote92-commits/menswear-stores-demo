@@ -24,10 +24,11 @@ export function StoreShowcaseGrid({ stores }: StoreShowcaseGridProps) {
               Three Distinct Houses. One Static Codebase.
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Built strictly in approved sequence. PK Mens Wear (Milestone 2) and
-              Royal Ethnics (Milestone 3) are live in this concept showcase for
-              390px and 1440px review. Elegance Men&apos;s Wear by Yash Kapoor
-              remains a locked theme shell pending sign-off for Milestone 4.
+              Built strictly in approved sequence on one shared static codebase.
+              All three houses — PK Mens Wear (Milestone 2), Royal Ethnics
+              (Milestone 3), and Elegance Men&apos;s Wear by Yash Kapoor
+              (Milestone 4) — are now live in this concept showcase for 390px and
+              1440px review.
             </p>
           </div>
 
