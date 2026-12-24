@@ -17,7 +17,13 @@ export function Footer({ store }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center border border-accent/70 bg-maroon/40 font-display text-sm font-semibold text-accent">
+              <span
+                className={`flex h-9 w-9 items-center justify-center border font-display text-sm font-semibold ${
+                  store.theme.mode === "light"
+                    ? "border-accent bg-maroon text-[#FBF7F0]"
+                    : "border-accent/70 bg-maroon/40 text-accent"
+                }`}
+              >
                 {store.shortName.slice(0, 2).toUpperCase()}
               </span>
               <span className="font-display text-2xl font-medium tracking-[0.03em]">

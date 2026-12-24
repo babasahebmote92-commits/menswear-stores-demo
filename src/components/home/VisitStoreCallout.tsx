@@ -14,7 +14,13 @@ export function VisitStoreCallout({ store }: VisitStoreCalloutProps) {
   return (
     <section className="bg-canvas py-16 sm:py-20 lg:py-24">
       <Container>
-        <div className="border border-border-strong bg-[linear-gradient(135deg,var(--store-surface)_0%,rgba(94,23,33,0.3)_100%)] p-7 sm:p-10 lg:p-14">
+        <div
+          className={`border border-border-strong p-7 sm:p-10 lg:p-14 ${
+            store.theme.mode === "light"
+              ? "bg-[linear-gradient(135deg,var(--store-surface)_0%,var(--store-canvas-alt)_100%)]"
+              : "bg-[linear-gradient(135deg,var(--store-surface)_0%,rgba(94,23,33,0.3)_100%)]"
+          }`}
+        >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <div className="mb-3 flex items-center gap-2.5 text-accent">

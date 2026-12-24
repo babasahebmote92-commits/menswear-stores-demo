@@ -39,7 +39,15 @@ const GLOBAL_BANNED_PHRASES = [
  */
 const STORE_BLOCKED_CLAIMS: Record<StoreSlug, string[]> = {
   "pk-mens-wear": [],
-  "royal-ethnics": ["open 365 days", "365 days", "secondary phone"],
+  "royal-ethnics": [
+    "open 365 days",
+    "365 days",
+    "secondary phone",
+    "8411888440",
+    "+918411888440",
+    "918411888440",
+    "84118 88440",
+  ],
   "elegance-mens-wear": [
     "rs 5,000",
     "rs. 5,000",

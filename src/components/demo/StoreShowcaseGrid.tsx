@@ -24,10 +24,10 @@ export function StoreShowcaseGrid({ stores }: StoreShowcaseGridProps) {
               Three Distinct Houses. One Static Codebase.
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Built strictly in approved sequence. Milestone 1 (Shared Foundation)
-              and Milestone 2 (PK Mens Wear Master Template) are ready for review
-              at 390px and 1440px. Royal Ethnics and Elegance Men&apos;s Wear remain
-              locked theme shells pending sign-off.
+              Built strictly in approved sequence. PK Mens Wear (Milestone 2) and
+              Royal Ethnics (Milestone 3) are live in this concept showcase for
+              390px and 1440px review. Elegance Men&apos;s Wear by Yash Kapoor
+              remains a locked theme shell pending sign-off for Milestone 4.
             </p>
           </div>
 

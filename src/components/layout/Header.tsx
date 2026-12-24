@@ -26,7 +26,13 @@ export function Header({ store }: HeaderProps) {
             href={buildStoreHref(store.slug, "")}
             className="group flex min-h-[44px] items-center gap-3"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-accent/70 bg-maroon/40 font-display text-sm font-semibold tracking-[0.08em] text-accent transition-colors group-hover:border-accent group-hover:bg-maroon/70">
+            <span
+              className={`flex h-9 w-9 shrink-0 items-center justify-center border font-display text-sm font-semibold tracking-[0.08em] transition-colors ${
+                store.theme.mode === "light"
+                  ? "border-accent bg-maroon text-[#FBF7F0] group-hover:bg-maroon/90"
+                  : "border-accent/70 bg-maroon/40 text-accent group-hover:border-accent group-hover:bg-maroon/70"
+              }`}
+            >
               {store.shortName.slice(0, 2).toUpperCase()}
             </span>
             <span className="flex min-w-0 flex-col leading-none">

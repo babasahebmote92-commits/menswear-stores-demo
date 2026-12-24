@@ -11,7 +11,13 @@ interface CraftsmanshipSectionProps {
 
 export function CraftsmanshipSection({ store }: CraftsmanshipSectionProps) {
   return (
-    <section className="border-b border-border bg-[linear-gradient(180deg,rgba(94,23,33,0.16)_0%,rgba(12,10,9,0)_100%)] py-16 sm:py-20 lg:py-24">
+    <section
+      className={`border-b border-border py-16 sm:py-20 lg:py-24 ${
+        store.theme.mode === "light"
+          ? "bg-[linear-gradient(180deg,rgba(158,120,47,0.08)_0%,rgba(250,245,235,0)_100%)]"
+          : "bg-[linear-gradient(180deg,rgba(94,23,33,0.16)_0%,rgba(12,10,9,0)_100%)]"
+      }`}
+    >
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">

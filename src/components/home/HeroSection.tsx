@@ -11,6 +11,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ store }: HeroSectionProps) {
   const hasHeroImage = Boolean(store.media.heroImageSrc);
+  const isLight = store.theme.mode === "light";
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-canvas">
@@ -21,13 +22,21 @@ export function HeroSection({ store }: HeroSectionProps) {
             alt={store.media.heroImageAlt}
             className="absolute inset-0 h-full w-full object-cover object-[76%_top] sm:object-[72%_center] lg:object-right"
           />
-          {/* Rich directional gradient keeping text crisp on both 390px and 1440px */}
+          {/* Rich directional gradient tailored for dark vs. luminous ivory light mode */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/75 to-canvas/20 lg:bg-gradient-to-r lg:from-canvas lg:via-canvas/82 lg:to-transparent"
+            className={
+              isLight
+                ? "pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/88 to-canvas/25 lg:bg-gradient-to-r lg:from-canvas lg:via-canvas/90 lg:to-transparent"
+                : "pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/75 to-canvas/20 lg:bg-gradient-to-r lg:from-canvas lg:via-canvas/82 lg:to-transparent"
+            }
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_80%,rgba(94,23,33,0.28),transparent_48%)]"
+            className={
+              isLight
+                ? "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_85%,rgba(182,142,64,0.12),transparent_48%)]"
+                : "pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_80%,rgba(94,23,33,0.28),transparent_48%)]"
+            }
             aria-hidden="true"
           />
 
@@ -40,11 +49,19 @@ export function HeroSection({ store }: HeroSectionProps) {
                 </span>
               </div>
 
-              <h1 className="font-display text-[2.65rem] font-medium leading-[1.04] tracking-[-0.01em] text-cream sm:text-6xl lg:text-[4.6rem]">
+              <h1
+                className={`font-display text-[2.65rem] font-medium leading-[1.04] tracking-[-0.01em] sm:text-6xl lg:text-[4.6rem] ${
+                  isLight ? "text-ink" : "text-cream"
+                }`}
+              >
                 {store.copy.heroHeadline}
               </h1>
 
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-cream/82 sm:text-base">
+              <p
+                className={`mt-5 max-w-xl text-sm leading-relaxed sm:text-base ${
+                  isLight ? "text-ink/80" : "text-cream/82"
+                }`}
+              >
                 {store.copy.heroSubcopy}
               </p>
 
@@ -58,7 +75,11 @@ export function HeroSection({ store }: HeroSectionProps) {
                 </Link>
                 <Link
                   href={buildStoreHref(store.slug, "/trial")}
-                  className="inline-flex min-h-[48px] items-center justify-center border border-cream/40 bg-black/35 px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-cream backdrop-blur-xs transition-colors hover:border-accent hover:text-accent"
+                  className={`inline-flex min-h-[48px] items-center justify-center border px-7 py-3 text-[11px] font-semibold uppercase tracking-[0.22em] backdrop-blur-xs transition-colors hover:border-accent hover:text-accent ${
+                    isLight
+                      ? "border-maroon/35 bg-surface/85 text-ink"
+                      : "border-cream/40 bg-black/35 text-cream"
+                  }`}
                 >
                   {store.copy.secondaryCtaLabel}
                 </Link>

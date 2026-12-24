@@ -33,7 +33,11 @@ export function CategoryGrid({ store, categories }: CategoryGridProps) {
           }
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <div
+          className={`mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+            categories.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-5"
+          }`}
+        >
           {categories.map((category) => (
             <Link
               key={category.slug}
