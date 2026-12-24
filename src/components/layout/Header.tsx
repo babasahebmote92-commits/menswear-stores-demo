@@ -37,17 +37,21 @@ export function Header({ store }: HeaderProps) {
             </span>
             <span className="flex min-w-0 flex-col leading-none">
               <span className="truncate font-display text-lg font-medium tracking-[0.04em] text-ink sm:text-[21px]">
-                {store.name}
+                {store.wordmark?.primary ?? store.name}
               </span>
-              <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[0.26em] text-muted sm:block">
-                Menswear Atelier
+              <span
+                className={`mt-1 text-[9px] font-medium uppercase tracking-[0.24em] text-muted ${
+                  store.wordmark ? "block" : "hidden sm:block"
+                }`}
+              >
+                {store.wordmark?.sublabel ?? "Menswear Atelier"}
               </span>
             </span>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 lg:flex xl:gap-7"
+            className="hidden items-center gap-4 lg:flex xl:gap-6"
           >
             {store.navigation.map((item) => {
               const href = buildStoreHref(store.slug, item.path);
@@ -58,7 +62,7 @@ export function Header({ store }: HeaderProps) {
                 <Link
                   key={item.path}
                   href={href}
-                  className={`relative py-2 text-[11px] font-medium uppercase tracking-[0.18em] whitespace-nowrap transition-colors ${
+                  className={`relative py-2 text-[11px] font-medium uppercase tracking-[0.14em] xl:tracking-[0.17em] whitespace-nowrap transition-colors ${
                     isActive
                       ? "text-accent"
                       : "text-ink/85 hover:text-accent"
@@ -77,7 +81,7 @@ export function Header({ store }: HeaderProps) {
             {IS_DEMO_MODE ? (
               <Link
                 href="/"
-                className="ml-1 inline-flex min-h-[38px] items-center border border-border-strong px-3.5 text-[10px] font-medium uppercase tracking-[0.2em] text-accent whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-ink"
+                className="ml-1 inline-flex min-h-[38px] items-center border border-border-strong px-3.5 text-[10px] font-medium uppercase tracking-[0.18em] text-accent whitespace-nowrap transition-colors hover:bg-accent hover:text-accent-ink"
               >
                 All Stores
               </Link>

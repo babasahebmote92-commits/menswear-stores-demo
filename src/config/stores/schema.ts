@@ -82,6 +82,11 @@ export interface StoreConfig {
   buildOrder: 1 | 2 | 3;
   name: string;
   shortName: string;
+  /** Optional header display split keeping full `name` for SEO, accessibility, and inquiries. */
+  wordmark?: {
+    primary: string;
+    sublabel: string;
+  };
   tagline: string;
   status: "foundation" | "demo_ready" | "live";
   demo: {

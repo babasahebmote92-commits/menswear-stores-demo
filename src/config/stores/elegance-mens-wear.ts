@@ -6,6 +6,10 @@ export const eleganceMensWearConfig: StoreConfig = {
   buildOrder: 3,
   name: "Elegance Men's Wear by Yash Kapoor",
   shortName: "Elegance",
+  wordmark: {
+    primary: "Elegance Men's Wear",
+    sublabel: "by Yash Kapoor",
+  },
   tagline: "5 Groom Looks. One Curated Wedding Package.",
   status: "demo_ready",
   demo: {
